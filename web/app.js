@@ -10,7 +10,8 @@ const SOURCES={
 let years,year,data,towns,current,loading=0;
 function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
 const countyKey=c=>c.replace(/^Co\.? /,'').toLocaleLowerCase('en-IE');
-const defaultTown=()=>(towns.find(t=>t.name==='Ballycotton')||towns[0]).id;
+const DEFAULT_TOWN='Naas';
+const defaultTown=()=>(towns.find(t=>t.name===DEFAULT_TOWN)||towns[0]).id;
 function options(){
  const query=search.value.trim().toLocaleLowerCase('en-IE');
  const filtered=towns.filter(t=>t.label.toLocaleLowerCase('en-IE').includes(query));

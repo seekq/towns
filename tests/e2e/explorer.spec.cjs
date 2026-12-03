@@ -3,6 +3,7 @@ const AxeBuilder=require('@axe-core/playwright').default;
 const fs=require('node:fs'); const path=require('node:path');
 const data=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../web/data/towns.json'),'utf8'));
 const bally=data.towns.find(t=>t.name==='Ballycotton');
+const naas=data.towns.find(t=>t.name==='Naas');
 async function ready(page){await expect(page.locator('#snapshot')).toHaveAttribute('aria-busy','false');await expect(page.locator('.hero')).toBeVisible();}
 // Cards fade in; scan colours only once animations have finished, as a reader sees them.
 const settled=page=>page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
@@ -49,7 +50,7 @@ test('no browser errors, no horizontal scroll, and WCAG AA scan',async({page},te
 });
 
 test('invalid town link recovers and data failure is explicit',async({page})=>{
- await page.goto('./?town=invalid');await ready(page);await expect(page.locator('#town-select')).toHaveValue(bally.id);
+ await page.goto('./?town=invalid');await ready(page);await expect(page.locator('#town-select')).toHaveValue(naas.id);
  await page.route('**/data/towns.json',route=>route.fulfill({status:503,body:'Unavailable'}));
  await page.reload();await expect(page.locator('#error')).toContainText('Unable to load official census data');await expect(page.locator('.stat')).toHaveCount(0);
 });
@@ -64,6 +65,7 @@ test('year selector lists every census year and defaults to 2022',async({page})=
  expect(await page.locator('#year-select option').evaluateAll(o=>o.map(x=>x.value))).toEqual(years.map(y=>String(y.year)));
  await expect(page.locator('#year-select')).toHaveValue('2022');
  await expect(page.locator('#edition-year')).toHaveText('OFFICIAL CENSUS 2022');
+ await expect(page.locator('.hero h2')).toHaveText('Naas');await expect(page.locator('#town-select')).toHaveValue(naas.id);
 });
 
 test('switching to 2016 keeps the town and shows population-only figures',async({page})=>{
@@ -105,4 +107,13 @@ test('2016 view has no browser errors, no horizontal scroll, and passes WCAG AA'
  await settled(page);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
  expect(results.violations).toEqual([]);expect(errors).toEqual([]);
+});
+
+test('default town is Naas, falling back to the first town where a year has no Naas',async({page})=>{
+ await page.goto('./?year=2016');await ready(page);
+ await expect(page.locator('.hero h2')).toHaveText('Naas');await expect(page.locator('#town-select')).toHaveValue(byYear[2016].towns.find(t=>t.name==='Naas').id);
+ expect(byYear[2011].towns.some(t=>t.name==='Naas')).toBe(false);
+ await page.goto('./?year=2011');await ready(page);
+ const first=[...byYear[2011].towns].sort((a,b)=>a.label.localeCompare(b.label,'en-IE',{sensitivity:'base'}))[0];
+ await expect(page.locator('#town-select')).toHaveValue(first.id);await expect(page.locator('.hero h2')).toHaveText(first.name);
 });
