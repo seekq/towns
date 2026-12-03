@@ -50,7 +50,7 @@ Join SAPS `GUID` to F1015 `C04160V04929`, never names. All 867 town GUIDs match;
 - E2016's statistic codes disagree with their labels (`E2016C01` is labelled “2011 - Population”), so rows are selected by the labelled year and the build stops if any town lacks one.
 - Town codes differ from 2022 and town definitions change between censuses, so years are never joined to each other. When you switch year, the app keeps the same town if one with the same name and county exists in that year; this is only for navigation.
 - The “Towns of all sizes” aggregate (`195600`) is excluded as a non-town.
-- **2011** leaves out 106 towns that the CSO first defined in 2016: 80 have no published 2011 figure (often a legal town and its environs merged in 2016) and 26 are recorded as 0 (not census towns in 2011). Each is listed with its reason in [exclusions_history.json](data/exclusions_history.json). For the same towns, the 2016 “change since 2011” shows n/a rather than CSO's placeholder 0%.
+- **2011** leaves out 106 towns that the CSO first defined in 2016: 80 have no published 2011 figure (often a legal town and its environs merged in 2016) and 26 are recorded as 0 (not census towns in 2011). Each is listed with its reason in [exclusions_history.json](data/exclusions_history.json). For the same towns, the 2016 “change since 2011” box shows “New in 2016” rather than CSO's placeholder 0%.
 - **2006 is not offered.** The only town table for 2006 (CD121) splits many towns into “Legal Town” and “Environs” (or “City” and “Suburbs”) parts with no whole-town figure, and listing or adding parts would break the rules above.
 
 ## Field map and definitions
@@ -77,15 +77,21 @@ Approved semantic adjustments: smoking shows SAPS “Persons who smoke” (daily
 
 Explicit sums use source categories only: ages 0–4 and 75+, non-Irish citizenship categories, one-parent mothers/fathers, unemployment categories, group/private water, and three-plus cars. Rental types are shown separately. No field is calculated by subtraction. “Other religion” uses the CSO aggregate directly. Civil partnerships are included in the CSO married category and cannot be separated.
 
-### Fields shown as n/a
+### Related measures instead of n/a
 
-| Field | Reason |
-| --- | --- |
-| Married couples without children (families) | Published family tables do not identify married vs cohabiting couples. Household composition is a different measure. |
-| Married couples with children (families) | Same limitation; no substitution with household counts. |
-| Cohabiting couples (families) | Same limitation; no matching family-type row. |
+Where the exact requested measure is not published, the box is retitled and shows the closest related CSO measure; “n/a” is a last resort.
 
-Blank/suppressed source cells stay null, including any aggregate whose component is null. Zero remains zero. Percentages require a known count and a positive denominator. A true zero denominator has no defined percentage and displays n/a.
+| Box | Related measure shown | Why |
+| --- | --- | --- |
+| Married-couple households (no children) | SAPS T5_1 married couple households / total private households | Family tables do not separate married and cohabiting couples; household type does, counted in households rather than families. |
+| Married couple with children (households) | SAPS T5_1 married couple with children households | Same. |
+| Cohabiting-couple households (no children) | SAPS T5_1 cohabiting couple households | Same. |
+| Smokers (daily and occasional) | SAPS T12_4 persons who smoke | No daily-only category is published. |
+| Census 2016 “Change since 2011” for towns first defined in 2016 | “New in 2016” | There is no 2011 town to compare. |
+
+For Ballycotton these household counts (51, 54, 10) match the *Irish Examiner*’s figures exactly.
+
+Blank/suppressed source cells stay null, including any aggregate whose component is null. Zero remains zero. Percentages require a known count and a positive denominator. Only then, as a last resort, does a box display n/a.
 
 ## Tests
 

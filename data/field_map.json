@@ -658,47 +658,68 @@
     {
       "section": "Families",
       "key": "marriedNoChildren",
-      "label": "Married couples (no children)",
-      "source": null,
-      "columns": null,
-      "glossary": [],
-      "denominator": "T4_1_TF",
+      "label": "Married-couple households (no children)",
+      "source": "SAPS 2022",
+      "columns": [
+        "T5_1MC_H"
+      ],
+      "glossary": [
+        {
+          "description": "Married couple households (No. of households)",
+          "table": "Table 1: Private households by type"
+        }
+      ],
+      "denominator": "T5_1T_H",
       "denominatorGlossary": {
-        "description": "Total (No. of families)",
-        "table": "Table 1: Families, family members and children in families, by size of family"
+        "description": "Total households (No. of households)",
+        "table": "Table 1: Private households by type"
       },
-      "note": "SAPS family tables do not distinguish married and cohabiting couples. Household composition rows count households, not families; no substitution.",
-      "category": "families"
+      "note": "Related measure: SAPS household type (T5_1) counts households, not families; family tables do not separate married and cohabiting couples. Approved 2026-12-03.",
+      "category": "private households"
     },
     {
       "section": "Families",
       "key": "marriedWithChildren",
-      "label": "Married with children",
-      "source": null,
-      "columns": null,
-      "glossary": [],
-      "denominator": "T4_1_TF",
+      "label": "Married couple with children (households)",
+      "source": "SAPS 2022",
+      "columns": [
+        "T5_1MCC_H"
+      ],
+      "glossary": [
+        {
+          "description": "Married couple with children households (No. of households)",
+          "table": "Table 1: Private households by type"
+        }
+      ],
+      "denominator": "T5_1T_H",
       "denominatorGlossary": {
-        "description": "Total (No. of families)",
-        "table": "Table 1: Families, family members and children in families, by size of family"
+        "description": "Total households (No. of households)",
+        "table": "Table 1: Private households by type"
       },
-      "note": "SAPS family tables do not distinguish married and cohabiting couples. Household composition rows count households, not families; no substitution.",
-      "category": "families"
+      "note": "Related measure: SAPS household type (T5_1) counts households, not families; family tables do not separate married and cohabiting couples. Approved 2026-12-03.",
+      "category": "private households"
     },
     {
       "section": "Families",
       "key": "cohabiting",
-      "label": "Cohabiting couples",
-      "source": null,
-      "columns": null,
-      "glossary": [],
-      "denominator": "T4_1_TF",
+      "label": "Cohabiting-couple households (no children)",
+      "source": "SAPS 2022",
+      "columns": [
+        "T5_1CC_H"
+      ],
+      "glossary": [
+        {
+          "description": "Cohabiting couple households (No. of households)",
+          "table": "Table 1: Private households by type"
+        }
+      ],
+      "denominator": "T5_1T_H",
       "denominatorGlossary": {
-        "description": "Total (No. of families)",
-        "table": "Table 1: Families, family members and children in families, by size of family"
+        "description": "Total households (No. of households)",
+        "table": "Table 1: Private households by type"
       },
-      "note": "SAPS family tables do not distinguish married and cohabiting couples. Household composition rows count households, not families; no substitution.",
-      "category": "families"
+      "note": "Related measure: SAPS household type (T5_1) counts households, not families; family tables do not separate married and cohabiting couples. Approved 2026-12-03.",
+      "category": "private households"
     },
     {
       "section": "Families",

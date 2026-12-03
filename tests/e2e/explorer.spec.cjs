@@ -100,7 +100,7 @@ test('2016 view has no browser errors, no horizontal scroll, and passes WCAG AA'
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  const town=byYear[2016].towns.find(t=>t.change===null);
  await page.goto(`./?year=2016&town=${town.id}`);await ready(page);
- await expect(page.locator('[data-field="change"] .value')).toHaveText('n/a');
+ await expect(page.locator('[data-field="change"] .value')).toHaveText('New in 2016');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  await settled(page);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
@@ -113,4 +113,12 @@ test('footer acknowledges the Irish Examiner design and disclaims endorsement',a
  await expect(ack).toContainText('Irish Examiner');await expect(ack).toContainText('Snapshot of a village: Ballycotton');
  await expect(ack).toContainText('does not endorse it');
  await page.locator('#year-select').selectOption('2016');await expect(ack).toBeVisible();
+});
+
+test('no n/a boxes for any 2022 town field or the 2016 change box',async({page})=>{
+ const nulls=data.towns.flatMap(t=>data.fields.filter(f=>{const s=t.stats[f.key];return s.value===null||s.denominator===null||s.pct===null;}).map(f=>`${t.label}: ${f.key}`));
+ expect(nulls).toEqual([]);
+ await page.goto(`./?town=${bally.id}`);await ready(page);
+ await expect(page.locator('.stat .value',{hasText:/^n\/a$/})).toHaveCount(0);
+ for(const [key,value] of [['marriedNoChildren',51],['marriedWithChildren',54],['cohabiting',10]])await expect(page.locator(`[data-field="${key}"] .value`)).toHaveText(String(value));
 });

@@ -31,9 +31,9 @@ Reviewed on 2026-10-25. CSO semantics and the agreed denominator changes are rec
 | Age | Age 20–24 | T1_1AGE20_24T | T1_1AGETT |  |
 | Age | Age 50–54 | T1_1AGE50_54T | T1_1AGETT |  |
 | Age | Age 75+ | T1_1AGE75_79T, T1_1AGE80_84T, T1_1AGEGE_85T | T1_1AGETT |  |
-| Families | Married couples (no children) | null | T4_1_TF | SAPS family tables do not distinguish married and cohabiting couples. Household composition rows count households, not families; no substitution. |
-| Families | Married with children | null | T4_1_TF | SAPS family tables do not distinguish married and cohabiting couples. Household composition rows count households, not families; no substitution. |
-| Families | Cohabiting couples | null | T4_1_TF | SAPS family tables do not distinguish married and cohabiting couples. Household composition rows count households, not families; no substitution. |
+| Families | Married-couple households (no children) | T5_1MC_H | T5_1T_H | Related measure: household type, counted in households, not families; family tables do not separate married and cohabiting couples. |
+| Families | Married couple with children (households) | T5_1MCC_H | T5_1T_H | Related measure: household type, counted in households, not families; family tables do not separate married and cohabiting couples. |
+| Families | Cohabiting-couple households (no children) | T5_1CC_H | T5_1T_H | Related measure: household type, counted in households, not families; family tables do not separate married and cohabiting couples. |
 | Families | One-parent families | T4_3FOPMCT, T4_3FOPFCT | T4_1_TF | Sum of CSO mother and father one-parent family totals. |
 | Households | Single-occupant households | T5_1OP_H | T5_1T_H |  |
 | Tenure | Owned with mortgage | T6_3_OMLH | T6_3_TH |  |

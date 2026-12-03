@@ -61,7 +61,10 @@ function renderPopulation(town){
   const v=town[key],pct=v===null?null:v/town.population*100;
   grid.append(v===null?card(key,label,null,null,undefined,'Not published for this town.'):card(key,label,format.format(v),[`${pct.toFixed(1)}%`,' of total population'],pct));
  }
- if(year===2016)grid.append(town.change===null?card('change','Change since 2011',null,null,undefined,'No 2011 figure is published for this town as defined in 2016.'):card('change','Change since 2011',signed.format(town.change),[`${signed.format(town.changePct)}%`,' on the 2011 population']));
+ if(year===2016){
+  if(town.change===null){const c=card('change','Change since 2011','New in 2016');c.append(element('p','First counted as a town in 2016, so there is no 2011 figure to compare.','note'));grid.append(c);}
+  else grid.append(card('change','Change since 2011',signed.format(town.change),[`${signed.format(town.changePct)}%`,' on the 2011 population']));
+ }
  section.append(grid);article.append(section);
 }
 function render(id,push=true){
