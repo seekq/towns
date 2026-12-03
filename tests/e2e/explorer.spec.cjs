@@ -106,3 +106,11 @@ test('2016 view has no browser errors, no horizontal scroll, and passes WCAG AA'
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
  expect(results.violations).toEqual([]);expect(errors).toEqual([]);
 });
+
+test('footer acknowledges the Irish Examiner design and disclaims endorsement',async({page})=>{
+ await page.goto('./');await ready(page);
+ const ack=page.locator('#acknowledgement');
+ await expect(ack).toContainText('Irish Examiner');await expect(ack).toContainText('Snapshot of a village: Ballycotton');
+ await expect(ack).toContainText('does not endorse it');
+ await page.locator('#year-select').selectOption('2016');await expect(ack).toBeVisible();
+});

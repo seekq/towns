@@ -375,18 +375,25 @@
     },
     {
       "section": "Smoking",
-      "key": "dailySmokers",
-      "label": "Daily smokers",
-      "source": null,
-      "columns": null,
-      "glossary": [],
+      "key": "smokers",
+      "label": "Smokers (daily and occasional)",
+      "source": "SAPS 2022",
+      "columns": [
+        "T12_4_YES"
+      ],
+      "glossary": [
+        {
+          "description": "Persons who smoke",
+          "table": "Table 4: Persons by smoking tobacco products "
+        }
+      ],
       "denominator": "T12_4_T",
       "denominatorGlossary": {
         "description": "Total persons",
         "table": "Table 4: Persons by smoking tobacco products "
       },
-      "note": "Published SAPS combines all smokers; not daily-only.",
-      "category": "smoking"
+      "note": "SAPS “Persons who smoke”: daily and occasional smokers combined; no daily-only category is published. Approved 2026-12-03.",
+      "category": "all persons"
     },
     {
       "section": "Disability",

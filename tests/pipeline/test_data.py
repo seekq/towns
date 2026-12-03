@@ -51,7 +51,7 @@ def test_full_partitions(data):
    if values is not None and base is not None: assert values==base
 
 def test_mapping_coverage_and_glossary(data):
- required={'total','male','female','single','married','separated','divorced','widowed','irishLanguage','irish','nonIrish','catholic','noReligion','otherReligion','veryGoodHealth','carers','dailySmokers','disability','atWork','unemployed','retired','students','remoteWork','age0to4','age20to24','age50to54','age75plus','marriedNoChildren','marriedWithChildren','cohabiting','oneParent','singleOccupant','mortgage','ownedOutright','rentedPrivate','rentedLocalAuthority','rentedVoluntary','vacant','holidayHomes','bedrooms3','bedrooms5plus','publicMains','privateWater','oil','gas','electric','coal','noRenewable','noSmokeAlarm','broadband','noCar','cars3plus'}
+ required={'total','male','female','single','married','separated','divorced','widowed','irishLanguage','irish','nonIrish','catholic','noReligion','otherReligion','veryGoodHealth','carers','smokers','disability','atWork','unemployed','retired','students','remoteWork','age0to4','age20to24','age50to54','age75plus','marriedNoChildren','marriedWithChildren','cohabiting','oneParent','singleOccupant','mortgage','ownedOutright','rentedPrivate','rentedLocalAuthority','rentedVoluntary','vacant','holidayHomes','bedrooms3','bedrooms5plus','publicMains','privateWater','oil','gas','electric','coal','noRenewable','noSmokeAlarm','broadband','noCar','cars3plus'}
  assert {f['key'] for f in data['fields']}==required
  for f in data['fields']:
   assert f['source'] is None or f['columns'] and f['denominator'] and f['glossary']
