@@ -91,7 +91,7 @@ test('2011 deep link, search within a year, and invalid year fallback',async({pa
  await expect(page.locator('.hero h2')).toHaveText(town.name);
  await expect(page.locator('.rank')).toHaveText(`Ranked #1 of ${fmt(towns.length)} towns by population`);
  await expect(page.locator('[data-field="change"]')).toHaveCount(0);
- await page.locator('#town-search').fill('Ballycotton');await expect(page.locator('#town-select option')).toHaveCount(1);
+ await page.locator('#town-search').fill('Ballycotton');await expect(page.locator('#town-select option[value]:not([value=""])')).toHaveCount(1);
  await page.goto(`./?year=1999&town=${bally.id}`);await ready(page);
  await expect(page.locator('#year-select')).toHaveValue('2022');await expect(page.locator('.hero h2')).toHaveText('Ballycotton');
 });
@@ -121,4 +121,20 @@ test('no n/a boxes for any 2022 town field or the 2016 change box',async({page})
  await page.goto(`./?town=${bally.id}`);await ready(page);
  await expect(page.locator('.stat .value',{hasText:/^n\/a$/})).toHaveCount(0);
  for(const [key,value] of [['marriedNoChildren',51],['marriedWithChildren',54],['cohabiting',10]])await expect(page.locator(`[data-field="${key}"] .value`)).toHaveText(String(value));
+});
+
+test('picking the only search match always loads it (regression: dropdown showed a town the page did not)',async({page})=>{
+ const roosky=data.towns.find(t=>t.name==='Roosky'), longford=data.towns.find(t=>t.name==='Longford');
+ await page.goto(`./?town=${longford.id}`);await ready(page);
+ await page.locator('#town-search').fill('Roosky');
+ await expect(page.locator('#town-select')).toHaveValue('');
+ await expect(page.locator('#town-select option').first()).toHaveText('Choose from 1 match…');
+ await expect(page.locator('#results')).toHaveText('1 town matches your search');
+ await expect(page.locator('.hero h2')).toHaveText('Longford');
+ await page.locator('#town-select').selectOption(roosky.id);
+ await expect(page.locator('.hero h2')).toHaveText('Roosky');
+ expect(new URL(page.url()).searchParams.get('town')).toBe(roosky.id);
+ const granard=data.towns.filter(t=>t.label.toLowerCase().includes('granard'));expect(granard).toHaveLength(1);
+ await page.locator('#town-search').fill('Granard');await page.locator('#town-search').press('Enter');
+ await expect(page.locator('.hero h2')).toHaveText('Granard');await expect(page.locator('#town-select')).toHaveValue(granard[0].id);
 });
