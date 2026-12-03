@@ -123,6 +123,10 @@ After deployment, the workflow smoke-tests the published HTML and JSON. For a fu
 TEST_BASE_URL=https://seekq.github.io/towns/ npm run test:e2e
 ```
 
+### Link previews
+
+`web/index.html` carries Open Graph tags so Facebook and other sites show a title, description and the 1200×630 preview image `web/og-image.png`. The image is drawn in the app's style by `web/scripts/og_image.py` (macOS fonts, Pillow) and committed, so CI needs neither. There is deliberately no `og:url` or canonical link: every town shares one page, and either tag would make shared town links resolve to the home page. After changing the tags or image, ask Facebook to re-read the page with the [Sharing Debugger](https://developers.facebook.com/tools/debug/) (**Scrape Again**).
+
 ### Manual free-hosting alternative
 
 Run `npm run build`, then drag the **web/dist folder** (containing `index.html` at its root) onto https://app.netlify.com/drop. Upload the folder, not the repository or a lone HTML file. Netlify supplies the public URL; account and retention terms are set by Netlify.
