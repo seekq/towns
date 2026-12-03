@@ -50,3 +50,55 @@ test('invalid town link recovers and data failure is explicit',async({page})=>{
  await page.route('**/data/towns.json',route=>route.fulfill({status:503,body:'Unavailable'}));
  await page.reload();await expect(page.locator('#error')).toContainText('Unable to load official census data');await expect(page.locator('.stat')).toHaveCount(0);
 });
+
+const years=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../web/data/years.json'),'utf8'));
+const byYear=Object.fromEntries(years.filter(y=>y.kind==='population').map(y=>[y.year,JSON.parse(fs.readFileSync(path.resolve(__dirname,`../../web/data/${y.file}`),'utf8'))]));
+const fmt=n=>new Intl.NumberFormat('en-IE').format(n);
+
+test('year selector lists every census year and defaults to 2022',async({page})=>{
+ await page.goto('./');await ready(page);
+ await expect(page.locator('#year-select option')).toHaveCount(years.length);
+ expect(await page.locator('#year-select option').evaluateAll(o=>o.map(x=>x.value))).toEqual(years.map(y=>String(y.year)));
+ await expect(page.locator('#year-select')).toHaveValue('2022');
+ await expect(page.locator('#edition-year')).toHaveText('OFFICIAL CENSUS 2022');
+});
+
+test('switching to 2016 keeps the town and shows population-only figures',async({page})=>{
+ const town=byYear[2016].towns.find(t=>t.name==='Ballycotton');
+ await page.goto(`./?town=${bally.id}`);await ready(page);
+ await page.locator('#year-select').selectOption('2016');
+ await expect(page.locator('#edition-year')).toHaveText('OFFICIAL CENSUS 2016');
+ await expect(page.locator('#town-select')).toHaveValue(town.id);
+ await expect(page.locator('#town-select option')).toHaveCount(byYear[2016].towns.length);
+ await expect(page.locator('.hero h2')).toHaveText('Ballycotton');
+ await expect(page.locator('.population .big')).toHaveText(fmt(town.population));
+ await expect(page.locator('.rank')).toHaveText(`Ranked #${town.rank} of ${fmt(byYear[2016].towns.length)} towns by population`);
+ await expect(page.locator('[data-field="males"] .value')).toHaveText(fmt(town.males));
+ await expect(page.locator('[data-field="females"] .value')).toHaveText(fmt(town.females));
+ await expect(page.locator('[data-field="change"] .value')).toHaveText(new Intl.NumberFormat('en-IE',{signDisplay:'exceptZero'}).format(town.change));
+ const url=new URL(page.url());expect(url.searchParams.get('year')).toBe('2016');expect(url.searchParams.get('town')).toBe(town.id);
+ await page.locator('#year-select').selectOption('2022');
+ await expect(page.locator('#town-select')).toHaveValue(bally.id);await expect(page.locator('.stat')).toHaveCount(data.fields.length);
+});
+
+test('2011 deep link, search within a year, and invalid year fallback',async({page})=>{
+ const towns=byYear[2011].towns, town=[...towns].sort((a,b)=>b.population-a.population)[0];
+ await page.goto(`./?year=2011&town=${town.id}`);await ready(page);
+ await expect(page.locator('#year-select')).toHaveValue('2011');
+ await expect(page.locator('.hero h2')).toHaveText(town.name);
+ await expect(page.locator('.rank')).toHaveText(`Ranked #1 of ${fmt(towns.length)} towns by population`);
+ await expect(page.locator('[data-field="change"]')).toHaveCount(0);
+ await page.locator('#town-search').fill('Ballycotton');await expect(page.locator('#town-select option')).toHaveCount(1);
+ await page.goto(`./?year=1999&town=${bally.id}`);await ready(page);
+ await expect(page.locator('#year-select')).toHaveValue('2022');await expect(page.locator('.hero h2')).toHaveText('Ballycotton');
+});
+
+test('2016 view has no browser errors, no horizontal scroll, and passes WCAG AA',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ const town=byYear[2016].towns.find(t=>t.change===null);
+ await page.goto(`./?year=2016&town=${town.id}`);await ready(page);
+ await expect(page.locator('[data-field="change"] .value')).toHaveText('n/a');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+ expect(results.violations).toEqual([]);expect(errors).toEqual([]);
+});

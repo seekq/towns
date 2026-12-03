@@ -1,0 +1,17 @@
+[
+  {
+    "year": 2022,
+    "file": "towns.json",
+    "kind": "full"
+  },
+  {
+    "year": 2016,
+    "file": "towns-2016.json",
+    "kind": "population"
+  },
+  {
+    "year": 2011,
+    "file": "towns-2011.json",
+    "kind": "population"
+  }
+]
