@@ -19,7 +19,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test-and-build:
-    runs-on: ubuntu-latest
+    # Playwright 1.56 cannot install browsers on ubuntu-latest (26.04); pin a supported image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
