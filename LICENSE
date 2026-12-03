@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope: this licence covers the application's own source code (for example
-pipeline/, web/ HTML, CSS and JavaScript, tests/ and cso.py). It does not cover
-Central Statistics Office (CSO) data, including data/raw/ and the generated
-data files in web/data/ and data/, which remain CSO material licensed under
-Creative Commons Attribution 4.0 (CC BY 4.0) and must be attributed to the CSO.
