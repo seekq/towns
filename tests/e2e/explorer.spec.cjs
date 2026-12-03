@@ -141,3 +141,16 @@ test('search opens a single match; several matches show a placeholder and every 
  await page.locator('#town-search').fill('Co. Longford');await page.locator('#town-search').press('Enter');
  await expect(page.locator('#town-select')).toHaveValue(inCounty[0].id);
 });
+
+test('link-preview tags point to a 1200x630 PNG that is served',async({page,request})=>{
+ await page.goto('./');await ready(page);
+ const meta=async p=>page.locator(`meta[property="${p}"]`).getAttribute('content');
+ expect(await meta('og:title')).toBe('Irish Towns: a town, in numbers');
+ expect(await meta('og:description')).toContain('CSO census data');
+ const image=await meta('og:image');expect(image).toBe('https://seekq.github.io/towns/og-image.png');
+ expect([await meta('og:image:width'),await meta('og:image:height')]).toEqual(['1200','630']);
+ expect(await page.locator('meta[property="og:url"]').count()).toBe(0);
+ const response=await request.get('./og-image.png');expect(response.status()).toBe(200);
+ expect(response.headers()['content-type']).toContain('image/png');
+ const png=await response.body();expect([png.readUInt32BE(16),png.readUInt32BE(20)]).toEqual([1200,630]);
+});

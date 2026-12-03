@@ -75,6 +75,8 @@ jobs:
           python -c "assert 'A town, in numbers.' in open('/tmp/site.html').read()"
           curl --fail --retry 3 "${PAGE_URL}data/towns.json" -o /tmp/towns.json
           python -c "import json; d=json.load(open('/tmp/towns.json')); assert len(d['towns']) > 0; assert all(t['population'] is not None for t in d['towns'])"
+          curl --fail --retry 3 "${PAGE_URL}og-image.png" -o /tmp/og-image.png
+          python -c "d=open('/tmp/og-image.png','rb').read(); assert d[:8]==b'\\x89PNG\\r\\n\\x1a\\n'"
           curl --fail --retry 3 "${PAGE_URL}data/years.json" -o /tmp/years.json
           python -c "import json; assert [y['year'] for y in json.load(open('/tmp/years.json'))] == [2022, 2016, 2011]"
           curl --fail --retry 3 "${PAGE_URL}data/towns-2016.json" -o /tmp/towns-2016.json
