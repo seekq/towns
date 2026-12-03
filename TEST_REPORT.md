@@ -1,44 +1,36 @@
-# Version 2 verification report
+# Verification report: census year selector
 
-Date: 2026-10-25. This report distinguishes completed checks from pending verification.
+Date: 2026-12-03. This report distinguishes completed checks from pending verification. The [previous version 2 report](https://github.com/seekq/towns/blob/611176d/TEST_REPORT.md) covers the original 2022-only release.
 
-## Completed locally
+## Completed locally (macOS, Python 3.12)
 
-- **8/8 pytest tests passed**, including deterministic rebuilds, null preservation, field-map coverage, percentages, ranks, exclusions and exact population parity.
-- **867 towns**; all town GUIDs match between SAPS and F1015. Aggregate `IE0` excluded and documented. Zero unmatched towns.
-- **No complete category partition discrepancies** in `data/category_checks.json`.
-- Independently executed `pipeline/fetch.py`: all four downloads succeeded and matched committed SHA-256 checksums exactly.
-- Static build completed; `web/dist/index.html` exists. JavaScript syntax check passed.
-- **8/8 Chromium Playwright tests passed**: desktop 1440×1000 and mobile 360×780. Search/dropdown, alphabetical ordering, keyboard operation, all fields/sections, rank/state population share, deep links, explicit fetch failure and invalid-town recovery passed.
-- axe WCAG A/AA scans returned **zero violations** in both Chromium viewports. No browser console/page errors on successful loads; no horizontal overflow.
-- Mobile full-page screenshot inspected.
-- Full [Ballycotton sanity log](data/BALLYCOTTON_SANITY.md) generated. Diagnostic differences remain visible; no newspaper figure is used in application output.
+- **16/16 pytest tests passed**: the 8 existing tests and 8 new ones for 2016 and 2011. They cover E2016 population parity, exclusions, unique IDs, competition ranks, males + females = population, FY001 national population per year, change only where a 2011 town exists, `years.json`, and deterministic rebuilds.
+- `npm run rebuild:data` downloaded all five official files, E2016 included. The four existing files matched their previous SHA-256 checksums exactly.
+- **Census 2022:** 867 towns, unchanged apart from the download date. Zero unmatched towns and zero partition discrepancies.
+- **Census 2016:** 873 towns. The "Towns of all sizes" aggregate (`195600`) is excluded.
+- **Census 2011:** 767 towns. The 106 towns first defined in 2016 (80 blank, 26 recorded as 0) are excluded, each with its reason in `data/exclusions_history.json`.
+- Static build completed.
 
 ## Local environment limitation
 
-WebKit downloaded successfully but cannot launch because the host lacks required GTK/GStreamer and related libraries. `npx playwright install-deps chromium webkit` failed due to host process/permission constraints. WebKit tests are **not locally verified**. The committed CI uses `ubuntu-latest` and `npx playwright install --with-deps chromium webkit`; both WebKit projects are required before deployment. Tests are never skipped to allow a deployment.
+The Playwright browser download repeatedly stalled on the local network, so **browser tests were not run locally**. They were run in GitHub Actions instead, as below. Tests are never skipped to allow a deployment.
 
-The Playwright configuration and test files use CommonJS to avoid an observed ESM test-loader hang in this host’s Node 24 runtime. Application code remains an ES module. Playwright is pinned to 1.56.1 for reproducible browser revisions; CI uses Node 22.
+## GitHub Actions: all tests passed
 
-## GitHub Actions: all tests passed; publication blocked by Pages setup
+[Pull request #1 workflow run](https://github.com/seekq/towns/actions/runs/47034966814):
 
-[Verified workflow run](https://github.com/seekq/towns/actions/runs/40220066461), source commit `a4cb82b38d60a0bb5584763d7676a836876bab8a`:
+- **16/16 pytest tests passed** in GitHub's Python 3.11 environment.
+- **32/32 Playwright tests passed** in 34.5 seconds on Chromium desktop, Chromium mobile, WebKit desktop and WebKit mobile. These are the 4 existing tests and 4 new ones on each:
+  - the year selector;
+  - switching to 2016 while keeping the town;
+  - a 2011 deep link, search within a year, and invalid-year fallback;
+  - an axe WCAG A/AA scan, console check and overflow check on the 2016 view.
+- **Two CI fixes were made along the way:**
+  - `ubuntu-latest` is now Ubuntu 26.04, where Playwright 1.56.1 cannot install browsers, so the test job is pinned to `ubuntu-24.04`.
+  - The axe scans now wait for the stat cards' 0.25 s fade-in to finish. One earlier WebKit mobile run had scanned mid-animation and measured half-transparent text. That reported a contrast failure for colours that do not exist in the stylesheet.
 
-- **8/8 pytest tests passed** in GitHub’s Python 3.11 environment.
-- **16/16 Playwright tests passed** in 28.1 seconds: Chromium desktop, Chromium mobile, WebKit desktop, WebKit mobile.
-- Every browser/viewport passed the axe scan with zero violations, no unexpected console/page errors, and no horizontal overflow.
-- Static build and the Ballycotton diagnostic passed. The full report and source-data artifact is available from the run’s **verification-and-data** artifact.
-- The source tree was checked against the local implementation and matched exactly (`41ba015165926cf22747dc22f3e4bed7d994170c`).
+## Deployment
 
-The overall workflow is marked failed **only because `actions/configure-pages@v5` could not find a Pages site**. Its error was: “Please verify that the repository has Pages enabled and configured to build using GitHub Actions.” The deploy job was skipped. No application test failed.
+GitHub Pages is enabled with GitHub Actions as its source, and the change merges to `main`. The push-triggered workflow repeats every test above, deploys `web/dist`, and smoke-tests the published HTML, `towns.json`, `years.json` and `towns-2016.json`.
 
-### Exact deployment handoff
-
-1. Open https://github.com/seekq/towns/settings/pages .
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Open https://github.com/seekq/towns/actions/workflows/pages.yml and choose **Run workflow** on `main`, leaving data refresh off.
-4. After both jobs pass, open the URL returned by the deploy job (expected https://seekq.github.io/towns/).
-
-The connected GitHub tools support source commits and workflow inspection but do not expose Pages creation/settings. No authenticated browser settings change was attempted.
-
-**Live-site verification: pending.** The deployment target returned HTTP 404 before Pages setup. It must not be described as live. The workflow includes a published-site HTML/JSON smoke test after deployment. The previous ChatGPT-hosted site is unaffected.
+**Live-site verification:** recorded in the deploy job of the first `main` run after this merge, at https://github.com/seekq/towns/actions/workflows/pages.yml.
