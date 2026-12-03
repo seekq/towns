@@ -19,11 +19,15 @@ def sum_columns(row,columns):
 def read_csv(name,encoding='utf-8-sig'):
  with (ROOT/'data/raw'/name).open(encoding=encoding,newline='') as f: return list(csv.DictReader(f))
 
-def build():
+def verify_manifest():
  manifest=json.loads((ROOT/'data/raw/sources.json').read_text())
  for entry in manifest:
   if hashlib.sha256((ROOT/'data/raw'/entry['file']).read_bytes()).hexdigest()!=entry['sha256']:
    raise ValueError(f"Checksum mismatch: {entry['file']}; run pipeline/fetch.py")
+ return manifest
+
+def build():
+ manifest=verify_manifest()
  glossary=read_glossary(ROOT/'data/raw/glossary.xlsx')
  mapping=json.loads((ROOT/'data/field_map.json').read_text())['fields']
  for field in mapping:
@@ -89,4 +93,7 @@ def build():
  target.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
  print(f'Built {len(towns)} towns; State population {state:,}; unmatched {len(unmatched)}; source partition discrepancies {len(discrepancies)}')
  return out
-if __name__=='__main__': build()
+if __name__=='__main__':
+ build()
+ from history import build_history
+ build_history()

@@ -1,0 +1,650 @@
+[
+  {
+    "year": 2016,
+    "id": "195600",
+    "label": "Towns of all sizes",
+    "reason": "Aggregate of all towns, not a town; not the national population."
+  },
+  {
+    "year": 2011,
+    "id": "100250",
+    "label": "Abbeyknockmoy, Galway",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "102050",
+    "label": "Annayalla, Monaghan",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "102550",
+    "label": "Ardee, Louth",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "103350",
+    "label": "Arklow, Wicklow",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "104450",
+    "label": "Athlone, Westmeath",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "104700",
+    "label": "Athy, Kildare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "105350",
+    "label": "Baile an Droichid, Donegal",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "105750",
+    "label": "Balbriggan, Fingal",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "106250",
+    "label": "Ballina, Mayo",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "106615",
+    "label": "Ballinacarrow, Sligo",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "107150",
+    "label": "Ballinasloe, Galway",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "107550",
+    "label": "Ballinderreen, Galway",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "108850",
+    "label": "Ballybay, Monaghan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "111950",
+    "label": "Ballyknockan, Wicklow",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "113550",
+    "label": "Ballyshannon, Donegal",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "114650",
+    "label": "Bandon, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "115250",
+    "label": "Bantry, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "116550",
+    "label": "Belturbet, Cavan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "117050",
+    "label": "Birr, Offaly",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "117825",
+    "label": "Boherlahan, Tipperary",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "118250",
+    "label": "Boyle, Roscommon",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "118650",
+    "label": "Bray, Wicklow",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "120050",
+    "label": "Buncrana, Donegal",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "120300",
+    "label": "Bundoran, Donegal",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "122450",
+    "label": "Carlow, Carlow",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "123350",
+    "label": "Carrickmacross, Monaghan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "123750",
+    "label": "Carrick-on-Suir, Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "124750",
+    "label": "Cashel, Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "125050",
+    "label": "Castlebar, Mayo",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "125450",
+    "label": "Castleblayney, Monaghan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "127450",
+    "label": "Cavan, Cavan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "127650",
+    "label": "Ceanannas Mór (Kells), Meath",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "130150",
+    "label": "Clonakilty, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "130950",
+    "label": "Clones, Monaghan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "131550",
+    "label": "Clonmel, Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "132850",
+    "label": "Cobh, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "134225",
+    "label": "Cootehall, Roscommon",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "134250",
+    "label": "Cootehill, Cavan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "134950",
+    "label": "Corrandulla, Galway",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "135050",
+    "label": "Courtbrack, Cork",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "135520",
+    "label": "Crinkle, Offaly",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "137575",
+    "label": "Doohooma, Mayo",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "137950",
+    "label": "Drogheda, Louth",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "138150",
+    "label": "Droichead Nua (Newbridge), Kildare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "140650",
+    "label": "Duncormick, Wexford",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "140675",
+    "label": "Dundalk, Louth",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "141150",
+    "label": "Dungarvan, Waterford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "142830",
+    "label": "Edenderry, Offaly",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "143450",
+    "label": "Ennis, Clare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "144030",
+    "label": "Enniscorthy, Wexford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "145250",
+    "label": "Fermoy, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "148250",
+    "label": "Glengarriff, Cork",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "148850",
+    "label": "Gorey, Wexford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "149850",
+    "label": "Granard, Longford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "150475",
+    "label": "Greystones-Delgany, Wicklow",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "151850",
+    "label": "Irishtown, Mayo",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "153250",
+    "label": "Keshcarrigan, Leitrim",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "153750",
+    "label": "Kilcolgan, Galway",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "154950",
+    "label": "Kilkee, Clare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "155350",
+    "label": "Kilkenny, Kilkenny",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "156150",
+    "label": "Killarney, Kerry",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "157375",
+    "label": "Killurin, Wexford",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "158150",
+    "label": "Kilmaley, Clare",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "158750",
+    "label": "Kilmore, Wexford",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "159250",
+    "label": "Kilrush, Clare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "160450",
+    "label": "Kinsale, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "162750",
+    "label": "Leixlip, Kildare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "163175",
+    "label": "Letterkenny, Donegal",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "164150",
+    "label": "Lismore, Waterford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "164490",
+    "label": "Listowel, Kerry",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "165050",
+    "label": "Longford, Longford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "165450",
+    "label": "Lordship, Louth",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "165650",
+    "label": "Loughrea, Galway",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "166475",
+    "label": "Macroom, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "167150",
+    "label": "Mallow, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "167950",
+    "label": "Midleton, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "169350",
+    "label": "Monaghan, Monaghan",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "170750",
+    "label": "Mountmellick, Laois",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "171650",
+    "label": "Muinebeag (Bagenalstown), Carlow",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "172350",
+    "label": "Mullingar, Westmeath",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "173050",
+    "label": "Naas, Kildare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "173550",
+    "label": "Navan (An Uaimh), Meath",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "173750",
+    "label": "Nenagh, Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "175250",
+    "label": "New Ross, Wexford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "176250",
+    "label": "New Twopothouse, Cork",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "177650",
+    "label": "Passage West, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "178650",
+    "label": "Portlaoise (Maryborough), Laois",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "180450",
+    "label": "Rathcoffey, Kildare",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "181475",
+    "label": "Rathowen, Westmeath",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "184450",
+    "label": "Scotshouse, Monaghan",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "184770",
+    "label": "Shannon, Clare",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "185850",
+    "label": "Skibbereen, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "186350",
+    "label": "Sligo, Sligo",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "189030",
+    "label": "Templemore, North Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "189350",
+    "label": "Thurles, Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "190250",
+    "label": "Tipperary, Tipperary",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "190750",
+    "label": "Tralee, Kerry",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "190950",
+    "label": "Tramore, Waterford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "191250",
+    "label": "Trim, Meath",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "191550",
+    "label": "Tuam, Galway",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "192250",
+    "label": "Tullamore, Offaly",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "192770",
+    "label": "Turloughmore, Galway",
+    "reason": "Not a census town in 2011; CSO records 0 for this 2016 town."
+  },
+  {
+    "year": 2011,
+    "id": "193850",
+    "label": "Westport, Mayo",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "194050",
+    "label": "Wexford, Wexford",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "194850",
+    "label": "Wicklow, Wicklow",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "195250",
+    "label": "Youghal, Cork",
+    "reason": "No 2011 population published for this 2016 town definition."
+  },
+  {
+    "year": 2011,
+    "id": "195600",
+    "label": "Towns of all sizes",
+    "reason": "Aggregate of all towns, not a town; not the national population."
+  }
+]

@@ -1,10 +1,10 @@
 # Irish Towns Census Explorer — version 2
 
-A static, responsive Census 2022 snapshot of **867 Irish towns**, built only from official Central Statistics Office (CSO) downloads. Search by town or county, select a town, and explore population, age, people, work, families, homes and services. Deep links use `?town=<CSO GUID>`.
+A static, responsive census snapshot of Irish towns, built only from official Central Statistics Office (CSO) downloads. Choose a census year, search by town or county, and select a town. **Census 2022** (867 towns) shows the full snapshot: population, age, people, work, families, homes and services. **Census 2016** (873 towns) and **Census 2011** (767 towns) show population, males, females, rank and share of the State, plus change since 2011 for 2016. Deep links use `?year=<year>&town=<id>`; links without `year` open Census 2022, so older `?town=<CSO GUID>` links keep working.
 
 **GitHub Pages deployment target:** https://seekq.github.io/towns/ — publication is blocked until Pages is enabled in repository settings. All 8 pipeline and 16 browser tests passed in [GitHub Actions](https://github.com/seekq/towns/actions/runs/40220066461). Details and the exact handoff are recorded in [TEST_REPORT.md](TEST_REPORT.md).
 
-Version 2 intentionally uses **Census 2022 only**, as specified. It replaces the web experience with a static app that requires no server, CSO API proxy or key. The Python CLI remains available; see [version 1 CLI documentation](docs/VERSION_1.md). The previous ChatGPT-hosted Worker and its identity are retained for history; committing this static app does not update that older URL.
+Detailed fields are **Census 2022 only**; earlier years are population-only (see [Earlier census years](#earlier-census-years)). Version 2 replaces the web experience with a static app that requires no server, CSO API proxy or key. The Python CLI remains available; see [version 1 CLI documentation](docs/VERSION_1.md). The previous ChatGPT-hosted Worker and its identity are retained for history; committing this static app does not update that older URL.
 
 ## Install, rebuild and run
 
@@ -35,12 +35,23 @@ A download error stops the refresh with the failing URL. Files are all downloade
 
 - [SAPS Census 2022 source page](https://www.cso.ie/en/census/census2022/census2022smallareapopulationstatistics/): towns/built-up-area CSV and the revised XLSX glossary.
 - [F1015](https://data.cso.ie/table/F1015): authoritative names, county labels and population, selected for Census 2022 and both sexes.
-- [FY001](https://data.cso.ie/table/FY001): national population, Census 2022, State, both sexes.
+- [FY001](https://data.cso.ie/table/FY001): national population for each census year, State, both sexes.
+- [E2016](https://data.cso.ie/table/E2016): town populations, males and females for 2011 and 2016, and change between them, all for towns as defined in 2016.
 - [Download URLs, dates and checksums](data/raw/SOURCES.md), with machine-readable manifest in `data/raw/sources.json`.
 
 The town-file aggregate labelled “State”/“Ireland” (`IE0`) is the **built-up-area population aggregate**, not the national population. It is excluded as a non-town in [exclusions.json](data/exclusions.json). The national denominator is read from FY001. Never sum towns to infer the population of Ireland.
 
 Join SAPS `GUID` to F1015 `C04160V04929`, never names. All 867 town GUIDs match; `data/unmatched.json` records any failures and the build stops if there are any. The SAPS CSV is Windows-1252; the pipeline decodes it explicitly and writes UTF-8 output. Names are retained exactly from F1015, including accents and capitalization. Multi-county labels are retained. Towns share competition ranks when populations tie (1, 2, 2, 4).
+
+## Earlier census years
+
+`pipeline/history.py` builds `web/data/towns-2016.json` and `towns-2011.json` from E2016, and `web/data/years.json` lists every year with its file. It runs as part of `python pipeline/build.py`.
+
+- E2016's statistic codes disagree with their labels (`E2016C01` is labelled “2011 - Population”), so rows are selected by the labelled year and the build stops if any town lacks one.
+- Town codes differ from 2022 and town definitions change between censuses, so years are never joined to each other. When you switch year, the app keeps the same town if one with the same name and county exists in that year; this is only for navigation.
+- The “Towns of all sizes” aggregate (`195600`) is excluded as a non-town.
+- **2011** leaves out 106 towns that the CSO first defined in 2016: 80 have no published 2011 figure (often a legal town and its environs merged in 2016) and 26 are recorded as 0 (not census towns in 2011). Each is listed with its reason in [exclusions_history.json](data/exclusions_history.json). For the same towns, the 2016 “change since 2011” shows n/a rather than CSO's placeholder 0%.
+- **2006 is not offered.** The only town table for 2006 (CD121) splits many towns into “Legal Town” and “Environs” (or “City” and “Suburbs”) parts with no whole-town figure, and listing or adding parts would break the rules above.
 
 ## Field map and definitions
 

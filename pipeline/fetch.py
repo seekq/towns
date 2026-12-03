@@ -7,6 +7,7 @@ SOURCES = {
  'glossary.xlsx': 'https://www.cso.ie/en/media/csoie/census/census2022/Glossary_Saps_2022_REVISED_21102024.xlsx',
  'f1015.csv': 'https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/F1015/CSV/1.0/en',
  'fy001.csv': 'https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/FY001/CSV/1.0/en',
+ 'e2016.csv': 'https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/E2016/CSV/1.0/en',
 }
 def fetch():
  raw = ROOT / 'data/raw'; raw.mkdir(parents=True, exist_ok=True)
