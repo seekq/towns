@@ -123,18 +123,21 @@ test('no n/a boxes for any 2022 town field or the 2016 change box',async({page})
  for(const [key,value] of [['marriedNoChildren',51],['marriedWithChildren',54],['cohabiting',10]])await expect(page.locator(`[data-field="${key}"] .value`)).toHaveText(String(value));
 });
 
-test('picking the only search match always loads it (regression: dropdown showed a town the page did not)',async({page})=>{
+test('search opens a single match; several matches show a placeholder and every pick loads (regression)',async({page})=>{
  const roosky=data.towns.find(t=>t.name==='Roosky'), longford=data.towns.find(t=>t.name==='Longford');
  await page.goto(`./?town=${longford.id}`);await ready(page);
  await page.locator('#town-search').fill('Roosky');
- await expect(page.locator('#town-select')).toHaveValue('');
- await expect(page.locator('#town-select option').first()).toHaveText('Choose from 1 match…');
+ await expect(page.locator('.hero h2')).toHaveText('Roosky');await expect(page.locator('#town-select')).toHaveValue(roosky.id);
  await expect(page.locator('#results')).toHaveText('1 town matches your search');
- await expect(page.locator('.hero h2')).toHaveText('Longford');
- await page.locator('#town-select').selectOption(roosky.id);
- await expect(page.locator('.hero h2')).toHaveText('Roosky');
  expect(new URL(page.url()).searchParams.get('town')).toBe(roosky.id);
- const granard=data.towns.filter(t=>t.label.toLowerCase().includes('granard'));expect(granard).toHaveLength(1);
- await page.locator('#town-search').fill('Granard');await page.locator('#town-search').press('Enter');
- await expect(page.locator('.hero h2')).toHaveText('Granard');await expect(page.locator('#town-select')).toHaveValue(granard[0].id);
+ const inCounty=[...data.towns].filter(t=>t.label.toLowerCase().includes('co. longford')).sort((a,b)=>a.label.localeCompare(b.label,'en-IE',{sensitivity:'base'}));
+ expect(inCounty.length).toBeGreaterThan(1);
+ await page.locator('#town-search').fill('Co. Longford');
+ await expect(page.locator('#town-select')).toHaveValue('');
+ await expect(page.locator('#town-select option').first()).toHaveText('Select a town…');
+ await expect(page.locator('.hero h2')).toHaveText('Roosky');
+ await page.locator('#town-select').selectOption(inCounty[0].id);
+ await expect(page.locator('.hero h2')).toHaveText(inCounty[0].name);
+ await page.locator('#town-search').fill('Co. Longford');await page.locator('#town-search').press('Enter');
+ await expect(page.locator('#town-select')).toHaveValue(inCounty[0].id);
 });

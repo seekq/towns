@@ -15,12 +15,14 @@ function options(){
  const query=search.value.trim().toLocaleLowerCase('en-IE');
  const filtered=towns.filter(t=>t.label.toLocaleLowerCase('en-IE').includes(query));
  const choices=filtered.map(t=>{const o=element('option',t.label);o.value=t.id;return o;});
- // If the search hides the town on screen, show a placeholder rather than silently displaying the first
- // match: otherwise picking that match is not a change and the page would keep showing the old town.
- const showsCurrent=filtered.some(t=>t.id===current);
- if(!showsCurrent&&filtered.length){const hint=element('option',`Choose from ${format.format(filtered.length)} ${filtered.length===1?'match':'matches'}…`);hint.value='';hint.disabled=true;choices.unshift(hint);}
+ // If the search hides the town on screen and several towns match, show a placeholder rather than silently
+ // displaying the first match: otherwise picking that match is not a change and the page keeps the old town.
+ // A single match is opened straight away.
+ const showsCurrent=filtered.some(t=>t.id===current), only=filtered.length===1&&!showsCurrent?filtered[0].id:null;
+ if(!showsCurrent&&!only&&filtered.length){const hint=element('option','Select a town…');hint.value='';hint.disabled=true;choices.unshift(hint);}
  select.replaceChildren(...choices);
- select.value=showsCurrent?current:'';
+ select.value=showsCurrent?current:(only||'');
+ if(only)render(only);
  select.disabled=filtered.length===0;
  const n=filtered.length;
  document.querySelector('#results').textContent=`${format.format(n)} ${n===1?'town':'towns'}${query?(n===1?' matches your search':' match your search'):''}`;
