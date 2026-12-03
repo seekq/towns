@@ -2,18 +2,21 @@
 
 A static, responsive census snapshot of Irish towns, built only from official Central Statistics Office (CSO) downloads. Choose a census year, search by town or county, and select a town. **Census 2022** (867 towns) shows the full snapshot: population, age, people, work, families, homes and services. **Census 2016** (873 towns) and **Census 2011** (767 towns) show population, males, females, rank and share of the State, plus change since 2011 for 2016. Deep links use `?year=<year>&town=<id>`; links without `year` open Census 2022, so older `?town=<CSO GUID>` links keep working.
 
-**GitHub Pages deployment target:** https://seekq.github.io/towns/ — publication is blocked until Pages is enabled in repository settings. All 8 pipeline and 16 browser tests passed in [GitHub Actions](https://github.com/seekq/towns/actions/runs/40220066461). Details and the exact handoff are recorded in [TEST_REPORT.md](TEST_REPORT.md).
+**Live at https://seekq.github.io/towns/** (GitHub Pages). Every push to `main` rebuilds the data, runs the full pipeline and browser test suite, and deploys only if everything passes; see [Actions](https://github.com/seekq/towns/actions/workflows/pages.yml) and [TEST_REPORT.md](TEST_REPORT.md).
+
+**Using it:** pick a census year, then type a town or county in the search box. A search that leaves a single town opens it straight away; with several matches, choose one from the dropdown (Enter opens the first). Every view has a shareable link.
 
 Detailed fields are **Census 2022 only**; earlier years are population-only (see [Earlier census years](#earlier-census-years)). Version 2 replaces the web experience with a static app that requires no server, CSO API proxy or key. The Python CLI remains available; see [version 1 CLI documentation](docs/VERSION_1.md). The previous ChatGPT-hosted Worker and its identity are retained for history; committing this static app does not update that older URL.
 
 ## Install, rebuild and run
 
-Requires Python **3.11+**, Node.js **22+**, and npm.
+Requires Python **3.11+**, Node.js **22+**, and npm. macOS ships only an older `python3` and no `python` command; install a newer Python (for example `brew install python@3.12`) and use a virtual environment, which also provides `python` for the npm scripts:
 
 ```sh
 git clone https://github.com/seekq/towns.git
 cd towns
 npm ci
+python3.12 -m venv .venv && source .venv/bin/activate
 python -m pip install pytest
 
 # One command: re-download all official inputs and rebuild towns.json + sanity log
@@ -69,7 +72,8 @@ Every requested field has an entry in [field_map.json](data/field_map.json), inc
 | Economic status | T8_1 / persons aged 15+ |
 | Remote work | T11_1 work-at/from-home / work commuting base |
 | Families | T4_3 one-parent totals / T4_1 total families |
-| Single-person households | T5_1 / private household total |
+| Household types (married, cohabiting, single-person) | T5_1 / private household total |
+| Smoking | T12_4 persons who smoke / total persons |
 | Housing | T6 tables / each table’s own household or dwelling total |
 | Internet and cars | T15 / each question’s household total |
 
@@ -105,15 +109,15 @@ npm run test:e2e
 
 Pipeline tests cover population parity, town coverage/exclusions, unique IDs, rank ties, nonnegative data, percentage arithmetic, complete category partitions, mapping coverage, null parsing, glossary consistency and deterministic rebuilds. Source partition results are in `data/category_checks.json`; no discrepancy tolerance is silently applied.
 
-Playwright runs Chromium and WebKit at desktop and **360px mobile** widths. It checks all options and sorting, keyboard search, selection, deep links, every field and section, header figures, error handling, console errors, horizontal overflow and axe WCAG A/AA findings. Reports are saved under `playwright-report/` and `test-results/` (not checked in); CI uploads them as an artifact. See [test report](TEST_REPORT.md).
+Playwright runs Chromium and WebKit at desktop and **360px mobile** widths. It checks all options and sorting, keyboard search, single-match and multi-match search behaviour, selection, deep links, the census year selector and year switching, every field and section (and that none shows n/a), header figures, the footer acknowledgement, link-preview tags, error handling, console errors, horizontal overflow and axe WCAG A/AA findings (scanned after the cards' fade-in finishes). Reports are saved under `playwright-report/` and `test-results/` (not checked in); CI uploads them as an artifact. See [test report](TEST_REPORT.md).
 
 [Ballycotton sanity log](data/BALLYCOTTON_SANITY.md) compares every figure in the *Irish Examiner*’s “Snapshot of a village: Ballycotton” and marks differences over 10%. It never supplies application data or asserts newspaper parity. Differences may reflect definition, measure or boundary; their cause is not assumed. Notably, bedroom household counts differ from the newspaper.
 
 ## GitHub Pages
 
-The committed workflow `.github/workflows/pages.yml` runs on each push to `main`: builds data from committed raw files, runs pytest, builds static output, runs all Playwright projects, and deploys **only after checks pass**. `web/dist` is the deployment artifact.
+The committed workflow `.github/workflows/pages.yml` runs on each push to `main`: builds data from committed raw files, runs pytest, builds static output, runs all Playwright projects, and deploys **only after checks pass**. `web/dist` is the deployment artifact. On pull requests it runs the same checks without deploying, so changes are verified before merge.
 
-For first-time setup, open **Repository Settings → Pages → Build and deployment → Source → GitHub Actions**. Then run **Actions → Test and deploy Census Explorer → Run workflow**. The workflow cannot deploy if Pages is disabled or repository policies block it. The `github-pages` environment may also require approval under your repository settings.
+Pages is enabled with **Source → GitHub Actions** (Repository Settings → Pages). The test job is pinned to `ubuntu-24.04` because Playwright 1.56 cannot install browsers on `ubuntu-latest` (Ubuntu 26.04); upgrading Playwright would allow unpinning it.
 
 The CSO fetch runs **only** on manual workflow dispatch when **Refresh official inputs** is selected. The refreshed sources and manifest are uploaded with the verification artifact; they are not silently pushed back to `main`. Download and review them, or run `npm run rebuild:data` locally and commit the inputs/output, to make the refresh durable in Git. Push-triggered CI always uses the committed raw files.
 
@@ -133,16 +137,18 @@ Run `npm run build`, then drag the **web/dist folder** (containing `index.html` 
 
 ## Layout
 
-- `pipeline/`: fetch, glossary parser, builder, newspaper sanity diagnostic.
+- `pipeline/`: fetch, glossary parser, Census 2022 builder (`build.py`), 2016/2011 builder (`history.py`), newspaper sanity diagnostic.
 - `data/raw/`: original downloads, source URLs/dates/checksums.
 - `data/`: field map, exclusions, unmatched report, partitions and sanity log.
-- `web/`: static HTML, CSS, JS, data and static builder. `worker/` is retained version 1 source.
+- `web/`: static HTML, CSS, JS, data, preview image and static builder; `web/scripts/og_image.py` draws the preview image. `worker/` is retained version 1 source.
 - `tests/pipeline/`, `tests/e2e/`: pytest and Playwright tests.
 - `.github/workflows/pages.yml`: gated build, verification and Pages deployment.
+- `LICENSE`: MIT licence for the code.
+- `reference/` (gitignored, local only): reference material such as the newspaper photo; never committed or published.
 
 ## Attribution and licence
 
-Source: **Central Statistics Office, Ireland, Census 2022 SAPS, F1015 and FY001**, downloaded on the date in the source manifest. CSO statistical information is licensed under **Creative Commons Attribution 4.0 (CC BY 4.0)**; see [CSO Copyright and Re-use Policy](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app selects and sums identified published categories and computes percentages/ranks; it is not a CSO product or endorsement. Preserve this attribution when redistributing data. No newspaper artwork is reproduced.
+Source: **Central Statistics Office, Ireland, Census 2022 SAPS, F1015, FY001 and E2016**, downloaded on the date in the source manifest. CSO statistical information is licensed under **Creative Commons Attribution 4.0 (CC BY 4.0)**; see [CSO Copyright and Re-use Policy](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app selects and sums identified published categories and computes percentages/ranks; it is not a CSO product or endorsement. Preserve this attribution when redistributing data. No newspaper artwork is reproduced.
 
 ## Acknowledgement
 
