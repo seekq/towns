@@ -44,9 +44,9 @@ Newspaper values (Irish Examiner, “Snapshot of a village: Ballycotton”) are 
 | bedrooms3 | 207 | 90 | DIFF >10% |
 | noRenewable | 128 | 128 | within 10% |
 | noSmokeAlarm | 13 | 13 | within 10% |
-| marriedNoChildren | 51 | n/a | n/a: not published with requested meaning |
-| marriedWithChildren | 54 | n/a | n/a: not published with requested meaning |
-| cohabiting | 10 | n/a | n/a: not published with requested meaning |
+| marriedNoChildren | 51 | 51 | within 10% |
+| marriedWithChildren | 54 | 54 | within 10% |
+| cohabiting | 10 | 10 | within 10% |
 | oneParent | 10 | 12 | DIFF >10% |
 | singleOccupant | 60 | 60 | within 10% |
 | coal | 18 | 18 | within 10% |
