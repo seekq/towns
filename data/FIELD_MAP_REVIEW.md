@@ -20,7 +20,7 @@ Reviewed on 2026-10-25. CSO semantics and the agreed denominator changes are rec
 | Religion | Other religion | T2_4OR | T2_4T |  |
 | Health | General health very good | T12_3_VGT | T12_3_TT |  |
 | Carers | Provides unpaid care | T12_2_T | T1_1AGETT | Total population denominator, as approved. |
-| Smoking | Daily smokers | null | T12_4_T | Published SAPS combines all smokers; not daily-only. |
+| Smoking | Smokers (daily and occasional) | T12_4_YES | T12_4_T | SAPS “Persons who smoke”: daily and occasional combined; no daily-only category is published. |
 | Disability | People with a disability | T12_1_T | T1_1AGETT | Total population denominator, as approved. |
 | Economic status | At work | T8_1_WT | T8_1_TT |  |
 | Economic status | Retired | T8_1_RT | T8_1_TT |  |

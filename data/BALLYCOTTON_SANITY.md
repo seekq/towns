@@ -1,6 +1,6 @@
 # Ballycotton sanity log
 
-Newspaper values are checks only, never application inputs. Threshold: more than 10%.
+Newspaper values (Irish Examiner, “Snapshot of a village: Ballycotton”) are checks only, never application inputs. Threshold: more than 10%.
 
 | Field | Newspaper | CSO | Result |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Newspaper values are checks only, never application inputs. Threshold: more than
 | irishLanguage | 205 | 205 | within 10% |
 | veryGoodHealth | 295 | 295 | within 10% |
 | carers | 34 | 34 | within 10% |
-| dailySmokers | 59 | n/a | n/a: not published with requested meaning |
+| smokers | 59 | 59 | within 10% |
 | disability | 101 | 101 | within 10% |
 | irish | 462 | 463 | within 10% |
 | nonIrish | 82 | 37 | DIFF >10% |

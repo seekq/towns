@@ -73,7 +73,7 @@ Every requested field has an entry in [field_map.json](data/field_map.json), inc
 | Housing | T6 tables / each table’s own household or dwelling total |
 | Internet and cars | T15 / each question’s household total |
 
-Approved semantic adjustments: marital status is all ages, “Irish” means citizenship (not native-born), unemployed includes first-job seekers plus short- and long-term unemployed, carers/disability use total population, and “No smoke alarms” uses the CSO label. Group/private water sums group schemes with public source, group schemes with private source, and other private sources. The terminal `GE5BRH` bedroom band is displayed as 5+; the glossary abbreviates its description to “5 bedrooms.”
+Approved semantic adjustments: smoking shows SAPS “Persons who smoke” (daily and occasional smokers combined, as no daily-only category is published; the *Irish Examiner*’s “Daily smokers” figure for Ballycotton is this same count, 59), marital status is all ages, “Irish” means citizenship (not native-born), unemployed includes first-job seekers plus short- and long-term unemployed, carers/disability use total population, and “No smoke alarms” uses the CSO label. Group/private water sums group schemes with public source, group schemes with private source, and other private sources. The terminal `GE5BRH` bedroom band is displayed as 5+; the glossary abbreviates its description to “5 bedrooms.”
 
 Explicit sums use source categories only: ages 0–4 and 75+, non-Irish citizenship categories, one-parent mothers/fathers, unemployment categories, group/private water, and three-plus cars. Rental types are shown separately. No field is calculated by subtraction. “Other religion” uses the CSO aggregate directly. Civil partnerships are included in the CSO married category and cannot be separated.
 
@@ -81,7 +81,6 @@ Explicit sums use source categories only: ages 0–4 and 75+, non-Irish citizens
 
 | Field | Reason |
 | --- | --- |
-| Daily smokers | SAPS publishes all smokers combined, without a daily-only category. |
 | Married couples without children (families) | Published family tables do not identify married vs cohabiting couples. Household composition is a different measure. |
 | Married couples with children (families) | Same limitation; no substitution with household counts. |
 | Cohabiting couples (families) | Same limitation; no matching family-type row. |
@@ -102,7 +101,7 @@ Pipeline tests cover population parity, town coverage/exclusions, unique IDs, ra
 
 Playwright runs Chromium and WebKit at desktop and **360px mobile** widths. It checks all options and sorting, keyboard search, selection, deep links, every field and section, header figures, error handling, console errors, horizontal overflow and axe WCAG A/AA findings. Reports are saved under `playwright-report/` and `test-results/` (not checked in); CI uploads them as an artifact. See [test report](TEST_REPORT.md).
 
-[Ballycotton sanity log](data/BALLYCOTTON_SANITY.md) compares every supplied newspaper figure and marks differences over 10%. It never supplies application data or asserts newspaper parity. Differences may reflect definition, measure or boundary; their cause is not assumed. Notably, bedroom household counts differ from the newspaper, and daily-only smoking cannot be compared.
+[Ballycotton sanity log](data/BALLYCOTTON_SANITY.md) compares every figure in the *Irish Examiner*’s “Snapshot of a village: Ballycotton” and marks differences over 10%. It never supplies application data or asserts newspaper parity. Differences may reflect definition, measure or boundary; their cause is not assumed. Notably, bedroom household counts differ from the newspaper.
 
 ## GitHub Pages
 
@@ -133,4 +132,8 @@ Run `npm run build`, then drag the **web/dist folder** (containing `index.html` 
 
 ## Attribution and licence
 
-Source: **Central Statistics Office, Ireland, Census 2022 SAPS, F1015 and FY001**, downloaded on the date in the source manifest. CSO statistical information is licensed under **Creative Commons Attribution 4.0 (CC BY 4.0)**; see [CSO Copyright and Re-use Policy](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app selects and sums identified published categories and computes percentages/ranks; it is not a CSO product or endorsement. Preserve this attribution when redistributing data. No newspaper artwork is reproduced. No separate open-source licence has been assigned to the application code.
+Source: **Central Statistics Office, Ireland, Census 2022 SAPS, F1015 and FY001**, downloaded on the date in the source manifest. CSO statistical information is licensed under **Creative Commons Attribution 4.0 (CC BY 4.0)**; see [CSO Copyright and Re-use Policy](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app selects and sums identified published categories and computes percentages/ranks; it is not a CSO product or endorsement. Preserve this attribution when redistributing data. No newspaper artwork is reproduced.
+
+## Acknowledgement
+
+The app’s design was inspired by the *Irish Examiner*’s “Snapshot of a village: Ballycotton”, day one of its six-part series using previously unpublished CSO data to profile coastal communities (graphics by Irish Examiner Graphics, data supplied by the CSO). Its Ballycotton figures are used only as the sanity check above. Every figure in this app comes directly from CSO downloads; the *Irish Examiner* did not supply data to this app and does not endorse it. No separate open-source licence has been assigned to the application code.

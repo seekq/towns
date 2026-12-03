@@ -9,3 +9,6 @@ web/dist/
 playwright-report/
 test-results/
 .pytest_cache/
+
+# Local reference material (e.g. newspaper photos); never published.
+reference/
