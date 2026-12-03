@@ -14,10 +14,16 @@ const defaultTown=()=>(towns.find(t=>t.name==='Ballycotton')||towns[0]).id;
 function options(){
  const query=search.value.trim().toLocaleLowerCase('en-IE');
  const filtered=towns.filter(t=>t.label.toLocaleLowerCase('en-IE').includes(query));
- select.replaceChildren(...filtered.map(t=>{const o=element('option',t.label);o.value=t.id;return o;}));
- if(filtered.some(t=>t.id===current))select.value=current;
+ const choices=filtered.map(t=>{const o=element('option',t.label);o.value=t.id;return o;});
+ // If the search hides the town on screen, show a placeholder rather than silently displaying the first
+ // match: otherwise picking that match is not a change and the page would keep showing the old town.
+ const showsCurrent=filtered.some(t=>t.id===current);
+ if(!showsCurrent&&filtered.length){const hint=element('option',`Choose from ${format.format(filtered.length)} ${filtered.length===1?'match':'matches'}…`);hint.value='';hint.disabled=true;choices.unshift(hint);}
+ select.replaceChildren(...choices);
+ select.value=showsCurrent?current:'';
  select.disabled=filtered.length===0;
- document.querySelector('#results').textContent=`${format.format(filtered.length)} towns${query?' match your search':''}`;
+ const n=filtered.length;
+ document.querySelector('#results').textContent=`${format.format(n)} ${n===1?'town':'towns'}${query?(n===1?' matches your search':' match your search'):''}`;
 }
 function updateUrl(){const url=new URL(location.href);url.searchParams.set('year',year);url.searchParams.set('town',current);history.replaceState({},'',url);}
 function hero(town){
@@ -108,7 +114,7 @@ function requested(){
 }
 select.addEventListener('change',()=>render(select.value));
 search.addEventListener('input',options);
-search.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='ArrowDown')&&!select.disabled){e.preventDefault();render(select.value);select.focus();}});
+search.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='ArrowDown')&&!select.disabled){e.preventDefault();const id=select.value||[...select.options].find(o=>o.value)?.value;select.value=id;render(id);select.focus();}});
 yearSelect.addEventListener('change',()=>{search.value='';showYear(Number(yearSelect.value)).catch(fail);});
 window.addEventListener('popstate',()=>{if(!years)return;const r=requested();if(r.year!==year||towns.some(t=>t.id===r.town)){search.value='';showYear(r.year,r.town,false).catch(fail);}});
 async function init(){
