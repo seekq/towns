@@ -4,6 +4,8 @@ const fs=require('node:fs'); const path=require('node:path');
 const data=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../web/data/towns.json'),'utf8'));
 const bally=data.towns.find(t=>t.name==='Ballycotton');
 async function ready(page){await expect(page.locator('#snapshot')).toHaveAttribute('aria-busy','false');await expect(page.locator('.hero')).toBeVisible();}
+// Cards fade in; scan colours only once animations have finished, as a reader sees them.
+const settled=page=>page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
 
 test('all towns, natural alphabetical ordering, searchable and keyboard operable',async({page})=>{
  await page.goto('./');await ready(page);
@@ -40,6 +42,7 @@ test('no browser errors, no horizontal scroll, and WCAG AA scan',async({page},te
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await page.goto(`./?town=${bally.id}`);await ready(page);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ await settled(page);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
  expect(results.violations).toEqual([]);expect(errors).toEqual([]);
  await page.screenshot({path:`test-results/${testInfo.project.name}.png`,fullPage:true});
@@ -99,6 +102,7 @@ test('2016 view has no browser errors, no horizontal scroll, and passes WCAG AA'
  await page.goto(`./?year=2016&town=${town.id}`);await ready(page);
  await expect(page.locator('[data-field="change"] .value')).toHaveText('n/a');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ await settled(page);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
  expect(results.violations).toEqual([]);expect(errors).toEqual([]);
 });
