@@ -136,4 +136,8 @@ Source: **Central Statistics Office, Ireland, Census 2022 SAPS, F1015 and FY001*
 
 ## Acknowledgement
 
-The app’s design was inspired by the *Irish Examiner*’s “Snapshot of a village: Ballycotton”, day one of its six-part series using previously unpublished CSO data to profile coastal communities (graphics by Irish Examiner Graphics, data supplied by the CSO). Its Ballycotton figures are used only as the sanity check above. Every figure in this app comes directly from CSO downloads; the *Irish Examiner* did not supply data to this app and does not endorse it. No separate open-source licence has been assigned to the application code.
+The app’s design was inspired by the *Irish Examiner*’s “Snapshot of a village: Ballycotton”, day one of its six-part series using previously unpublished CSO data to profile coastal communities (graphics by Irish Examiner Graphics, data supplied by the CSO). Its Ballycotton figures are used only as the sanity check above. Every figure in this app comes directly from CSO downloads; the *Irish Examiner* did not supply data to this app and does not endorse it.
+
+## Code licence
+
+The application code is released under the [MIT License](LICENSE): anyone may use, copy, modify and redistribute it, including commercially, provided the copyright and licence notice is kept. The licence covers the code only. CSO data in `data/raw/`, `data/` and `web/data/` remains under CC BY 4.0 and must be attributed to the CSO, as above.
