@@ -1,0 +1,85 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Optional. Lets GitHub Actions (main branch of one repository only) upload
+  the Irish Towns site to its existing S3 bucket and refresh CloudFront.
+  Uses GitHub OIDC, so no AWS keys are stored in GitHub. The role cannot
+  create, change or delete infrastructure.
+
+Parameters:
+  SiteStackName:
+    Type: String
+    Default: irish-towns
+    Description: Name of the stack created by deploy.sh.
+  GitHubRepo:
+    Type: String
+    Default: seekq/towns
+    Description: owner/repo allowed to assume the role.
+  CreateOIDCProvider:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: >-
+      Set to false if this AWS account already has the
+      token.actions.githubusercontent.com identity provider.
+
+Conditions:
+  MakeProvider: !Equals [!Ref CreateOIDCProvider, 'true']
+
+Resources:
+  GitHubOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: GitHub Actions upload-only role for the Irish Towns site
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - MakeProvider
+                - !Ref GitHubOIDCProvider
+                - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepo}:ref:refs/heads/main'
+      Policies:
+        - PolicyName: upload-site
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Sub 'arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${SiteStackName}/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource:
+                  - !Sub
+                    - 'arn:${AWS::Partition}:s3:::${Bucket}'
+                    - Bucket: {'Fn::ImportValue': !Sub '${SiteStackName}-BucketName'}
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject]
+                Resource:
+                  - !Sub
+                    - 'arn:${AWS::Partition}:s3:::${Bucket}/*'
+                    - Bucket: {'Fn::ImportValue': !Sub '${SiteStackName}-BucketName'}
+              - Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource:
+                  - !Sub
+                    - 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Dist}'
+                    - Dist: {'Fn::ImportValue': !Sub '${SiteStackName}-DistributionId'}
+
+Outputs:
+  RoleArn:
+    Description: Put this in the GitHub repository variable AWS_ROLE_ARN.
+    Value: !GetAtt DeployRole.Arn

@@ -135,6 +135,10 @@ TEST_BASE_URL=https://seekq.github.io/towns/ npm run test:e2e
 
 Run `npm run build`, then drag the **web/dist folder** (containing `index.html` at its root) onto https://app.netlify.com/drop. Upload the folder, not the repository or a lone HTML file. Netlify supplies the public URL; account and retention terms are set by Netlify.
 
+### AWS (S3 + CloudFront)
+
+`deploy/aws/deploy.sh` deploys the built site to a private S3 bucket served by CloudFront, using CloudFormation. An optional workflow, `.github/workflows/aws.yml`, then publishes each tested build automatically once the repository variable `AWS_ROLE_ARN` is set. See [deploy/aws/README.md](deploy/aws/README.md).
+
 ## Layout
 
 - `pipeline/`: fetch, glossary parser, Census 2022 builder (`build.py`), 2016/2011 builder (`history.py`), newspaper sanity diagnostic.
@@ -143,6 +147,7 @@ Run `npm run build`, then drag the **web/dist folder** (containing `index.html` 
 - `web/`: static HTML, CSS, JS, data, preview image and static builder; `web/scripts/og_image.py` draws the preview image. `worker/` is retained version 1 source.
 - `tests/pipeline/`, `tests/e2e/`: pytest and Playwright tests.
 - `.github/workflows/pages.yml`: gated build, verification and Pages deployment.
+- `deploy/aws/`, `.github/workflows/aws.yml`: optional AWS (S3 + CloudFront) deployment.
 - `LICENSE`: MIT licence for the code.
 - `reference/` (gitignored, local only): reference material such as the newspaper photo; never committed or published.
 

@@ -1,0 +1,62 @@
+name: Deploy to AWS (optional)
+# Copies the exact site that passed "Test and deploy Census Explorer" to AWS.
+# Does nothing until the repository variable AWS_ROLE_ARN is set
+# (see deploy/aws/README.md).
+on:
+  workflow_run:
+    workflows: [Test and deploy Census Explorer]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: aws-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      vars.AWS_ROLE_ARN != '' && (
+        github.event_name == 'workflow_dispatch' || (
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event != 'pull_request'))
+    runs-on: ubuntu-24.04
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-1' }}
+      STACK_NAME: ${{ vars.AWS_STACK_NAME || 'irish-towns' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      # Normal path: reuse the tested GitHub Pages build (includes any refreshed CSO data).
+      - name: Fetch tested site from the Pages run
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: pages-artifact
+      - name: Unpack tested site
+        if: github.event_name == 'workflow_run'
+        run: mkdir -p site && tar -xf pages-artifact/artifact.tar -C site && test -f site/index.html
+      # Manual run: rebuild from the committed CSO files.
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          python-version: '3.11'
+      - name: Build site from committed data
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python pipeline/build.py
+          python pipeline/sanity.py
+          node web/build.mjs
+          cp -R web/dist site
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Upload to S3 and refresh CloudFront
+        run: SKIP_STACK=1 SITE_DIR="$PWD/site" deploy/aws/deploy.sh
