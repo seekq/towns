@@ -4,7 +4,7 @@ A static, responsive census snapshot of Irish towns, built only from official Ce
 
 **Live at https://seekq.github.io/towns/** (GitHub Pages). Every push to `main` rebuilds the data, runs the full pipeline and browser test suite, and deploys only if everything passes; see [Actions](https://github.com/seekq/towns/actions/workflows/pages.yml) and [TEST_REPORT.md](TEST_REPORT.md).
 
-**Using it:** pick a census year, then type a town or county in the search box. A search that leaves a single town opens it straight away; with several matches, choose one from the dropdown (Enter opens the first). Every view has a shareable link.
+**Using it:** pick a census year, then type a town or county in the search box. A search that leaves a single town opens it straight away; with several matches, choose one from the dropdown (Enter opens the first). Every view has a shareable link. The **Dark mode** switch in the header changes the theme and remembers your choice; until you use it, the app follows your device setting.
 
 Detailed fields are **Census 2022 only**; earlier years are population-only (see [Earlier census years](#earlier-census-years)). Version 2 replaces the web experience with a static app that requires no server, CSO API proxy or key. The Python CLI remains available; see [version 1 CLI documentation](docs/VERSION_1.md). The previous ChatGPT-hosted Worker and its identity are retained for history; committing this static app does not update that older URL.
 

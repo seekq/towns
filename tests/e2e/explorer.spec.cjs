@@ -154,3 +154,34 @@ test('link-preview tags point to a 1200x630 PNG that is served',async({page,requ
  expect(response.headers()['content-type']).toContain('image/png');
  const png=await response.body();expect([png.readUInt32BE(16),png.readUInt32BE(20)]).toEqual([1200,630]);
 });
+
+test('dark mode switch works by click and keyboard, and is remembered',async({page})=>{
+ await page.goto('./');await ready(page);
+ const toggle=page.getByRole('switch',{name:'Dark mode'}), root=page.locator('html');
+ await expect(toggle).not.toBeChecked();await expect(root).toHaveAttribute('data-theme','light');
+ const background=()=>page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+ const light=await background();
+ await toggle.click();await expect(toggle).toBeChecked();expect(await background()).not.toBe(light);
+ await page.reload();await ready(page);await expect(toggle).toBeChecked();await expect(root).toHaveAttribute('data-theme','dark');
+ await toggle.focus();await page.keyboard.press('Space');await expect(toggle).not.toBeChecked();expect(await background()).toBe(light);
+});
+
+test('theme follows the device until the visitor chooses',async({page})=>{
+ await page.emulateMedia({colorScheme:'dark'});await page.goto('./');await ready(page);
+ const toggle=page.getByRole('switch',{name:'Dark mode'});
+ await expect(toggle).toBeChecked();
+ await page.emulateMedia({colorScheme:'light'});await expect(toggle).not.toBeChecked();
+ await toggle.click();await page.emulateMedia({colorScheme:'dark'});await page.emulateMedia({colorScheme:'light'});
+ await expect(toggle).toBeChecked();
+});
+
+test('dark mode passes WCAG AA in full, population-only and error views',async({page},testInfo)=>{
+ await page.emulateMedia({colorScheme:'dark'});
+ const scan=async()=>{await settled(page);expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);};
+ await page.goto(`./?town=${bally.id}`);await ready(page);await scan();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ await page.screenshot({path:`test-results/${testInfo.project.name}-dark.png`,fullPage:true});
+ await page.locator('#year-select').selectOption('2016');await expect(page.locator('#edition-year')).toHaveText('OFFICIAL CENSUS 2016');await scan();
+ await page.route('**/data/towns.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+ await page.goto('./');await expect(page.locator('#error')).toBeVisible();await scan();
+});

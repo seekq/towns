@@ -119,6 +119,16 @@ search.addEventListener('input',options);
 search.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='ArrowDown')&&!select.disabled){e.preventDefault();const id=select.value||[...select.options].find(o=>o.value)?.value;select.value=id;render(id);select.focus();}});
 yearSelect.addEventListener('change',()=>{search.value='';showYear(Number(yearSelect.value)).catch(fail);});
 window.addEventListener('popstate',()=>{if(!years)return;const r=requested();if(r.year!==year||towns.some(t=>t.id===r.town)){search.value='';showYear(r.year,r.town,false).catch(fail);}});
+function setupTheme(){
+ const toggle=document.querySelector('#theme-toggle'), root=document.documentElement, system=matchMedia('(prefers-color-scheme: dark)');
+ const apply=theme=>{root.dataset.theme=theme;toggle.setAttribute('aria-checked',String(theme==='dark'));};
+ let chosen=false;
+ // Storage can be blocked (private browsing, strict settings); the switch still works for the current page.
+ try{chosen=['dark','light'].includes(localStorage.getItem('theme'));}catch{}
+ apply(root.dataset.theme);
+ toggle.addEventListener('click',()=>{const theme=root.dataset.theme==='dark'?'light':'dark';chosen=true;apply(theme);try{localStorage.setItem('theme',theme);}catch{}});
+ system.addEventListener('change',e=>{if(!chosen)apply(e.matches?'dark':'light');});
+}
 async function init(){
  try{
   const response=await fetch(new URL('data/years.json',import.meta.url));if(!response.ok)throw Error(`Data request failed (${response.status})`);
@@ -129,4 +139,5 @@ async function init(){
   await showYear(r.year,r.town);
  }catch(error){fail(error);}
 }
+setupTheme();
 init();
